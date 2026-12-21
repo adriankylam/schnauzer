@@ -15,7 +15,7 @@ struct OverviewView: View {
             ForEach(status.attention) { item in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.title).font(.headline)
-                    Text(item.text + (item.since.map { " Since \(Words.ago($0))." } ?? "")).font(.subheadline).foregroundStyle(.secondary)
+                    Text(item.text + (item.since.map { " Started \(Words.ago($0))." } ?? "")).font(.subheadline).foregroundStyle(.secondary)
                 }
             }
             if !status.silent.isEmpty && !status.isOffline {
