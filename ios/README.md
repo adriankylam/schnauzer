@@ -22,7 +22,7 @@ Remove a phone at any time under **iPhone app** on the web page. It stops workin
 
 ## Working on it
 
-`xcodegen generate` in this folder makes `Sheepdog.xcodeproj`, which isn't kept in Git. Every pull request that touches `ios/` is built and tested in a simulator, with screenshots of each screen (made-up data) in the run's `ios-screenshots` artifact. Launch a debug build with `-demo good` or `-demo problems` for the same data.
+`xcodegen generate` in this folder makes `Sheepdog.xcodeproj`, which isn't kept in Git. Every pull request that touches `ios/` is built and tested in a simulator, with screenshots of each screen (made-up data) on the `ios-screenshots` branch. Launch a debug build with `-demo good` or `-demo problems` for the same data.
 
 - `Shared/`: the link, the API calls and what the status means, used by the app and the widget.
 - `Sheepdog/`: the app. `SheepdogWidget/`: the widget.

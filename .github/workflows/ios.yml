@@ -81,6 +81,32 @@ jobs:
           path: ios/build/tests.xcresult
           retention-days: 7
 
+  # A copy of the screenshots on the ios-screenshots branch, replaced each time (easier to look
+  # at than the artifact zip). Its own job, so the build never has write access.
+  shots:
+    needs: build
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: ios-screenshots
+          path: shots
+      - name: Replace the ios-screenshots branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd shots
+          git init -q -b ios-screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898231+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Screenshots from run ${{ github.run_number }}"
+          git push -fq "https://x-access-token:$TOKEN@github.com/${{ github.repository }}.git" ios-screenshots
+
   # Signs the app and sends it to TestFlight, after every merge to main (or by hand from the
   # Actions tab). Runs only once the four App Store Connect secrets are set (ios/README.md).
   # The archive is built unsigned; the export step signs it for the App Store with Xcode's
