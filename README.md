@@ -5,6 +5,7 @@ Status of the servers at home, at **sheepdog.adrianlam.com** behind Cloudflare A
 - **`reporter/`** runs at home in a container. Every minute it reads Portainer, Glances, Uptime Kuma and SABnzbd, and sends one summary out. It only makes outgoing connections, so no port is opened.
 - **The Worker** (`src/`) keeps the latest report, 30 days of history and a year of activity in one Durable Object. Its alarm raises "Home is offline" when no report arrives for 5 minutes.
 - **The page** (`public/`) is an empty shell. All data comes from `/api/v1/*`, which needs a valid Access sign-in for the allowed email.
+- **The iPhone app** (`ios/`) reads the same status with its own key per phone. See [ios/README.md](ios/README.md).
 
 ## What leaves home
 
@@ -45,6 +46,8 @@ Each one is followed by a "Fixed" message. A container you stop on purpose raise
    ```
 
 6. **Reporter**: deploy the stack from the lamaservers repo, with the settings listed at the top of `reporter/src/config.js` as stack environment variables.
+
+7. **iPhone app**: see [ios/README.md](ios/README.md).
 
 If Portainer's certificate is ever replaced, the reporter stops reading Portainer until `PORTAINER_CERT_SHA256` is updated. This is deliberate: its key is never sent to a server it doesn't recognise.
 
