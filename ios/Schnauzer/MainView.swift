@@ -45,7 +45,7 @@ struct Page<Content: View>: View {
                         Section {} footer: { Freshness(status: status, failed: model.failed) }
                     }
                 } else if model.failed {
-                    ContentUnavailableView("Can’t reach Sheepdog", systemImage: "wifi.slash", description: Text("Check your connection. It tries again by itself."))
+                    ContentUnavailableView("Can’t reach Schnauzer", systemImage: "wifi.slash", description: Text("Check your connection. It tries again by itself."))
                 } else if model.status != nil {
                     ContentUnavailableView("Waiting for the first report", systemImage: "clock", description: Text("Start the reporter at home and this fills in within a minute."))
                 } else {
@@ -70,7 +70,7 @@ struct Freshness: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { time in
             VStack(alignment: .leading, spacing: 4) {
-                if failed { Label("Can’t reach Sheepdog right now.", systemImage: "wifi.slash").foregroundStyle(Color.warn) }
+                if failed { Label("Can’t reach Schnauzer right now.", systemImage: "wifi.slash").foregroundStyle(Color.warn) }
                 if let at = status.reported { Text("Last report \(Words.ago(at, now: time.date)).") }
             }
         }
