@@ -108,7 +108,7 @@ jobs:
           git push -fq "https://x-access-token:$TOKEN@github.com/${{ github.repository }}.git" ios-screenshots
 
   # Signs the app and sends it to TestFlight, after every merge to main (or by hand from the
-  # Actions tab). Runs only once the four App Store Connect secrets are set (ios/README.md).
+  # Actions tab). Runs only once the four App Store Connect secrets are set.
   # The archive is built unsigned; the export step signs it for the App Store with Xcode's
   # cloud-managed distribution signing through the API key. (Signing the archive itself would
   # need a development profile, which Apple only makes once an iPhone is registered.) No
@@ -132,7 +132,7 @@ jobs:
           if [ -n "$APPLE_TEAM_ID" ] && [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER_ID" ] && [ -n "$ASC_KEY_P8" ]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::TestFlight skipped: add APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 (see ios/README.md)."
+            echo "::notice::TestFlight skipped: add APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8."
           fi
       - uses: actions/checkout@v7
         if: steps.ready.outputs.ok == 'true'
