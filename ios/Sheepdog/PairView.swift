@@ -17,7 +17,7 @@ struct PairView: View {
                     .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
                 Text("Link this iPhone").font(.largeTitle.bold())
-                Text("On a computer, open Sheepdog, scroll to **iPhone app** and choose **Link an iPhone**. Then scan the code it shows.")
+                Text("On a computer, open the Sheepdog web page, scroll to **iPhone app** and choose **Link an iPhone**. Then scan the code it shows.")
                     .foregroundStyle(.secondary)
                 if let notice = model.notice {
                     Label(notice, systemImage: "exclamationmark.triangle").foregroundStyle(Color.warn)

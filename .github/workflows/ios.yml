@@ -217,7 +217,7 @@ jobs:
       - name: Wait for TestFlight and tell Howl
         env:
           UPLOAD: ${{ needs.testflight.outputs.uploaded == 'true' && 'success' || needs.build.result == 'failure' && 'tests' || 'failure' }}
-          APP_NAME: Sheepdog
+          APP_NAME: Schnauzer
           BUNDLE_ID: com.adrianlam.sheepdog
           HOWL_URL: https://howl.lamaservers.com
           BUILD: ${{ github.run_number }}

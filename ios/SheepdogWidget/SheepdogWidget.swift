@@ -30,9 +30,9 @@ struct Provider: TimelineProvider {
     }
 
     private static func load() async -> Entry {
-        guard let link = Keychain.load() else { return Entry(date: .now, message: "Open Sheepdog to link it") }
+        guard let link = Keychain.load() else { return Entry(date: .now, message: "Open Schnauzer to link it") }
         do { return Entry(date: .now, status: try await APIClient(link: link).status()) } catch SheepdogError.notLinked {
-            return Entry(date: .now, message: "Open Sheepdog to link it")
+            return Entry(date: .now, message: "Open Schnauzer to link it")
         } catch { return Entry(date: .now, message: "Can’t reach Sheepdog") }
     }
 

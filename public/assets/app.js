@@ -216,8 +216,8 @@ async function link() {
   let path = '';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) path += `M${c + 4} ${r + 4}h1v1h-1z`;
   const box = el('dialog', { class: 'pair', 'aria-labelledby': 'pair-title' },
-    el('h2', { id: 'pair-title' }, 'Scan with the Sheepdog app'),
-    el('p', { class: 'muted' }, 'On your iPhone, open Sheepdog and tap Scan link code. The code is shown only now. Treat it like a password.'),
+    el('h2', { id: 'pair-title' }, 'Scan with the Schnauzer app'),
+    el('p', { class: 'muted' }, 'On your iPhone, open Schnauzer and tap Scan link code. The code is shown only now. Treat it like a password.'),
     svg('svg', { class: 'qr', viewBox: `0 0 ${n + 8} ${n + 8}`, role: 'img', 'aria-label': 'Link code', 'shape-rendering': 'crispEdges' }, svg('path', { d: path })),
     el('details', {}, el('summary', {}, 'Can’t scan? Copy the code'), el('input', { readonly: true, value: out.pair, 'aria-label': 'Link code as text', onfocus: (e) => e.currentTarget.select() })),
     el('button', { type: 'button', class: 'main', onclick: () => box.close() }, 'Done'));

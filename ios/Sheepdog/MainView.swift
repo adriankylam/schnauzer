@@ -5,7 +5,7 @@ struct MainView: View {
 
     var body: some View {
         TabView(selection: $model.tab) {
-            Page("Sheepdog") { OverviewView(status: $0) }
+            Page("Schnauzer") { OverviewView(status: $0) }
                 .tabItem { Label("Overview", systemImage: "gauge.with.dots.needle.33percent") }.tag(Model.Tab.overview)
             Page("Stacks") { StacksView(status: $0) }
                 .tabItem { Label("Stacks", systemImage: "square.stack.3d.up") }.tag(Model.Tab.stacks)
@@ -37,7 +37,7 @@ struct Page<Content: View>: View {
     }
 
     var body: some View {
-        NavigationStack(path: title == "Sheepdog" ? $model.path : .constant([])) {
+        NavigationStack(path: title == "Schnauzer" ? $model.path : .constant([])) {
             Group {
                 if let status = model.status, status.report != nil {
                     List {
@@ -95,7 +95,7 @@ struct SettingsView: View {
                 Section {
                     Button("Unlink this iPhone", role: .destructive) { sure = true }
                 } footer: {
-                    Text("Sheepdog is view only. Alerts come through Howl, in the Dogear app.")
+                    Text("Schnauzer is view only. Alerts come through Howl, in the Dogear app.")
                 }
             }
             .navigationTitle("Settings")
